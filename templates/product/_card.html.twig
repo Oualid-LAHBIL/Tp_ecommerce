@@ -1,0 +1,6 @@
+<div class="card">
+    <img src="{{ asset(product.image|default('/images/product.svg')) }}" alt="{{ product.name }}">
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.price|number_format(2, '.', ' ') }} DH</p>
+    <a class="btn" href="{{ path('app_product_show', {id: product.id}) }}">Voir détails</a>
+</div>

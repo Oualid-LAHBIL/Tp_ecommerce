@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+<section class="hero">
+    <h1>Bienvenue dans notre boutique</h1>
+    <p>Découvrez nos catégories et nos derniers produits.</p>
+</section>
+
+<h2>Catégories</h2>
+<div class="grid">
+    {% for category in categories %}
+        <a class="card" href="{{ path('app_product_category', {slug: category.slug}) }}">
+            <h3>{{ category.name }}</h3>
+        </a>
+    {% endfor %}
+</div>
+
+<h2>Derniers produits</h2>
+<div class="grid">
+    {% for product in products %}
+        {% include 'product/_card.html.twig' with {product: product} %}
+    {% else %}
+        <p>Aucun produit disponible.</p>
+    {% endfor %}
+</div>
+{% endblock %}

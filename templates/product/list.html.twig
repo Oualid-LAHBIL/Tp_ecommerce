@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+<h1>{{ title }}</h1>
+
+<div class="grid">
+    {% for product in products %}
+        {% include 'product/_card.html.twig' with {product: product} %}
+    {% else %}
+        <p>Aucun produit trouvé.</p>
+    {% endfor %}
+</div>
+{% endblock %}

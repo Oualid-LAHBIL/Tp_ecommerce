@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}E-commerce{% endblock %}</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+</head>
+<body>
+<nav class="navbar">
+    <a href="{{ path('app_home') }}">Accueil</a>
+    <a href="{{ path('app_categories') }}">Catégories</a>
+    <a href="{{ path('app_product_all') }}">Produits</a>
+    <a href="{{ path('app_cart') }}">Panier</a>
+    {% if app.user %}
+        <a href="{{ path('app_profile') }}">Profil</a>
+        <a href="{{ path('app_logout') }}">Déconnexion</a>
+        <span>Bienvenue {{ app.user.fullName }}</span>
+    {% else %}
+        <a href="{{ path('app_login') }}">Connexion</a>
+        <a href="{{ path('app_register') }}">Inscription</a>
+    {% endif %}
+</nav>
+
+<main class="container">
+    {% for type, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="flash {{ type }}">{{ message }}</div>
+        {% endfor %}
+    {% endfor %}
+
+    {% block body %}{% endblock %}
+</main>
+</body>
+</html>

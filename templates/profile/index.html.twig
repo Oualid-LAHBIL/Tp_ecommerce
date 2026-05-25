@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profil{% endblock %}
+
+{% block body %}
+<h1>Profil</h1>
+
+<div class="card">
+    <p>Nom : {{ user.fullName }}</p>
+    <p>Email : {{ user.email }}</p>
+    <p>Rôles : {{ user.roles|join(', ') }}</p>
+</div>
+{% endblock %}

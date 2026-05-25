@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+<h1>Créer un compte</h1>
+
+{{ form_start(registration_form) }}
+    {{ form_row(registration_form.fullName) }}
+    {{ form_row(registration_form.email) }}
+    {{ form_row(registration_form.plainPassword) }}
+    <button class="btn" type="submit">S'inscrire</button>
+{{ form_end(registration_form) }}
+{% endblock %}

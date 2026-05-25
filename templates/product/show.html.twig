@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block body %}
+<div class="product-details">
+    <img src="{{ asset(product.image|default('/images/product.svg')) }}" alt="{{ product.name }}">
+    <div>
+        <h1>{{ product.name }}</h1>
+        <p>{{ product.description }}</p>
+        <p class="price">{{ product.price|number_format(2, '.', ' ') }} DH</p>
+        <p>Catégorie : {{ product.category.name }}</p>
+        <a class="btn" href="{{ path('app_cart_add', {id: product.id}) }}">Ajouter au panier</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Erreur{% endblock %}
+
+{% block body %}
+<h1>Une erreur est survenue</h1>
+<p>Code : {{ status_code }}</p>
+<p>{{ status_text }}</p>
+<a class="btn" href="{{ path('app_home') }}">Retour à l'accueil</a>
+{% endblock %}
